@@ -459,7 +459,9 @@
     border-radius: 8px;
 }
 .btn-label:not(div),
-.btn-label:not(div):focus {
+.btn-label:not(div):focus,
+.list-btn.not-acc > .btn-label,
+.list-btn.not-acc > .btn-label:focus {
     padding: 12px 16px !important;
 }
 
