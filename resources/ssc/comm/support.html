@@ -29,14 +29,23 @@
     <script src="../../../resources/pt/js/ui.front.js"></script>
     <script src="../../../resources/pt/js/ui.common.js"></script>
     <script src="../../../resources/pt/js/pt.common.js"></script>
-    <script type="text/javascript" src="../../../resources/pub/js/pub.include_tab.js"></script>
 
     <link rel="stylesheet" type="text/css" href="../../../resources/pt/css/tabIndex.css" />
+	<link rel="stylesheet" type="text/css" href="../../../resources/tab/pt/bugReport/bugReport.css" />
+	<script src="../../../resources/tab/pt/bugReport/captureUtil.js"></script>
+	<script src="../../../resources/tab/pt/bugReport/bugReport.js"></script>
     <link rel="stylesheet" type="text/css" href="../../../resources/ssc/tab/css/chat.css" />
     <script src="../../../resources/ssc/tab/js/chat.js"></script>
     <link href="./css/support.css" rel="stylesheet" />
 
     <script defer="" src="./js/support.js"></script>
+    <script>
+        let isMoLanding = false;	//모바일 랜딩의 경우
+        $(document).ready(function () {
+            layout.init();
+            ui.init();
+        });
+    </script>
 </head>
 
 <body>
@@ -50,10 +59,11 @@
                         <p class="header-description">간편 경증질환 · 건강보험 가입한도 · 건강보험 특약 보장기준 · 후유장해 · 수술 · 뇌심혈관 · 구비서류 · 외국인
                             계약 · 업무매뉴얼</p>
                     </div>
-                    <div class="admin-panel">
+                    <!-- <div class="admin-panel">
                         <div>최종 업데이트: 2026.10.08 13:17</div>
                         <div id="adminAccess" hidden></div>
-                    </div>
+                    </div> -->
+				    <button type="button" id="btnBugReportMain" class="bug-report-main-btn">버그</button>
                     <button type="button" class="win-close" aria-label="닫기"></button><!-- 2026.11.25 -->
                 </div>
             </div>

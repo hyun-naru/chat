@@ -32,10 +32,20 @@
     <script type="text/javascript" src="../../../resources/pub/js/pub.include_tab.js"></script>
 
     <link rel="stylesheet" type="text/css" href="../../../resources/pt/css/tabIndex.css" />
+	<link rel="stylesheet" type="text/css" href="../../../resources/tab/pt/bugReport/bugReport.css" />
+	<script src="../../../resources/tab/pt/bugReport/captureUtil.js"></script>
+	<script src="../../../resources/tab/pt/bugReport/bugReport.js"></script>
     <link rel="stylesheet" type="text/css" href="../../../resources/ssc/tab/css/chat.css" />
     <script src="../../../resources/ssc/tab/js/chat.js"></script>
   <link href="../../../resources/ssc/comm/css/branch.css" rel="stylesheet">
   <script defer src="./js/branch.js"></script>
+    <script>
+        let isMoLanding = false;	//모바일 랜딩의 경우
+        $(document).ready(function () {
+            layout.init();
+            ui.init();
+        });
+    </script>
 </head>
 
 <body>
@@ -45,6 +55,7 @@
     <header class="hbl-header">
       <h1>하나생명 지점조회</h1>
       <p>대리점·지점별 담당자 연락처 안내</p>
+				    <button type="button" id="btnBugReportMain" class="bug-report-main-btn">버그</button>
       <button type="button" class="win-close" aria-label="닫기"></button><!-- 2026.11.25 -->
     </header>
     <main class="hbl-main-content">

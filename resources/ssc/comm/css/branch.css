@@ -50,7 +50,7 @@ html body:not(.hana-branch-app) * {
   -webkit-tap-highlight-color: transparent;
 }
 
-.hana-branch-app button:not(.win-close) {
+.hana-branch-app button:not(.tab-button, .bug-report-main-btn, .win-close) {
   border: 1px solid #008e71;
   border-radius: 8px;
   padding: 9px 16px;
@@ -60,7 +60,7 @@ html body:not(.hana-branch-app) * {
   line-height: 1.4;
 }
 
-.hana-branch-app button:not(.win-close):hover {
+.hana-branch-app button:not(.tab-button, .bug-report-main-btn, .win-close):hover {
   background: #eff8f5;
 }
 
@@ -131,6 +131,15 @@ html body:not(.hana-branch-app) * {
 .hana-branch-app .hbl-header p {
   font-size: 14px;
   color: #d7eeee;
+}
+.hana-branch-app .bug-report-main-btn {
+    position: absolute;
+    right: 70px;
+    top: 20px;
+}
+body:has(.hana-branch-app) .bug-top-nav {
+    opacity: 0;
+    z-index: -1;
 }
 .win-close {
   top: 20px;
