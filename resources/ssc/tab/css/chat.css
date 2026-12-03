@@ -520,6 +520,7 @@ button.flag.reverse {
         rgba(255, 255, 255, 0) 100%
     );
     pointer-events: none;      /* 뒤쪽 목록 클릭/스크롤 방해 안 함 */
+    z-index: 1;
 }
 .iptWrap {
     display: block;
@@ -652,16 +653,20 @@ input + .btn-label:focus {
     min-height: 36px;
     z-index: 10;
 }
-.q-box {
+
+ .q-box {
     position: relative;
     display: block;
     width: 100%;
     box-sizing: border-box;
     padding: 14px 16px 14px 20px;
+    font-size: 1.7rem;
+    font-weight: 500;
     line-height: 1.6;
-    color: #2c3a4a;
+    letter-spacing: -0.01em;
+    color: #111b27;
     background: linear-gradient(180deg, #f5f8fc 0%, #eaf0f7 100%);
-    border: 1px solid rgba(62, 83, 112, 0.15);
+    border: 4px solid rgba(62, 83, 112, 0.15);
     border-radius: 4px 16px 16px 16px;
     box-shadow: 0 2px 8px rgba(62, 83, 112, 0.07);
     overflow: hidden;
@@ -676,6 +681,7 @@ input + .btn-label:focus {
     text-underline-offset: 4px;
     font-size: 1.9rem;
 }
+
 .chat-guide {
     display: flex;
     align-items: center;
