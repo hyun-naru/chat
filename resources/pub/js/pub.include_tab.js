@@ -251,7 +251,8 @@ var headerHTML =
           </ul>
           <ul class="gnb_tab_sub_cell">
             <li><a href="./resources/pub/html/ga/PADGRMMAGRM.html">GRM 관리</a></li>
-          </ul><ul class="gnb_tab_sub_cell">
+          </ul>
+          <ul class="gnb_tab_sub_cell">
             <li><a href="javascript:void(0);" class="url_not">GA 수수료</a></li>
             <li><a href="./resources/pub/html/ga/PGA06010100M.html">신계약</a></li>
             <li><a href="./resources/pub/html/ga/PGA06010200M.html">계약건별지급수수료</a></li>
@@ -270,6 +271,11 @@ var headerHTML =
             <li><a href="./resources/pub/html/ga/PGA07010300.html">시책명세서</a></li>
             <li><a href="./resources/pub/html/ga/PGA07010400.html">조회 제한 관리</a></li>
             <li><a href="./resources/pub/html/ga/PGA07010500.html">팝업 관리</a></li>
+          </ul>
+          <ul class="gnb_tab_sub_cell">
+            <li><a href="javascript:void(0);" class="url_not">연말정산</a></li>
+            <li><a href="./resources/pub/html/ga/PGA08010100.html">연말정산 업로드</a></li>
+            <li><a href="./resources/pub/html/ga/PGA08010200.html">연말정산 조회</a></li>
           </ul>
         </div>
       </div>

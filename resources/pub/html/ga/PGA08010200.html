@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport"
+    content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+  <title>연말정산 업로드</title>
+  <link rel="stylesheet" type="text/css" href="../../../../resources/tab/pt/css/cssLib.css" />
+  <script src="../../../../resources/comm/js/jquery-3.5.1.min.js"></script>
+  <script src="../../../../resources/comm/js/jquery.form.min.js"></script>
+  <script src="../../../../resources/comm/js/jquery.serializeObject.min.js"></script>
+  <script src="../../../../resources/comm/js/jquery-ui.js"></script>
+  <script src="../../../../resources/comm/js/jquery.ui.monthpicker.js"></script>
+  <script src="../../../../resources/comm/js/jquery.cookie.js"></script>
+  <script src="../../../../resources/comm/js/jquery.blockUI.js"></script>
+  <script src="../../../../resources/comm/js/jquery.MultiFile.js"></script>
+  <script src="../../../../resources/comm/js/swiper.min.js"></script>
+  <script src="../../../../resources/comm/js/lightslider.js"></script>
+  <script src="../../../../resources/comm/js/common-transaction.js"></script>
+  <script src="../../../../resources/comm/js/common-numeral.min.js"></script>
+  <script src="../../../../resources/comm/js/common-moment.min.js"></script>
+  <script src="../../../../resources/comm/js/common-str.js"></script>
+  <script src="../../../../resources/comm/js/common-util.js"></script>
+  <script src="../../../../resources/comm/js/common-code.js"></script>
+  <script src="../../../../resources/comm/js/common-storage.js"></script>
+  <script src="../../../../resources/comm/js/common-timeout.js"></script>
+  <script src="../../../../resources/comm/js/sfaApp.interface.js"></script>
+  <script src="../../../../resources/pt/js/ui.front.js"></script>
+  <script src="../../../../resources/pt/js/ui.common.js"></script>
+  <script src="../../../../resources/pt/js/pt.common.js"></script>
+  <script type="text/javascript" src="../../../../resources/pub/js/pub.include_tab.js"></script>
+  <script>
+    let isMoLanding = false;	//모바일 랜딩의 경우
+    $(document).ready(function () {
+      // ui.front.js 초기 실행
+      layout.init(); // 페이지가 준비가 됐을 때 딱 한번만 실행 (공통 개발팀에서 호출하는게 좋습니다.)
+      ui.init(); // 페이지가 동적으로 바뀔때마다 실행 (개발을 붙였더니 뭔가 동작을 안할때 개발페이지 개발자들이 호출하는게 좋습니다.)
+
+
+    });
+  </script>
+</head>
+
+<body>
+  <div class="wrapper">
+    <div class="header"></div>
+
+    <!-- container (s) -->
+    <div class="container" id="content">
+      <!-- ★★★★ 퍼블리셔 페이지 내용 시작 (s) -->
+      <div class="section">
+        <h1 class="tit01 mb0">GRM 연말정산 조회</h1>
+
+        <ul class="formList div3 mt80">
+          <li>
+            <div class="th">년도</div>
+            <div class="td">
+              <select class="ipt notDel uiAct">
+                <option value="">전체</option>
+                <option value="">2025</option>
+                <option value="">2026</option>
+                <option value="">2027</option>
+              </select>
+            </div>
+          </li>
+          <li>
+            <div class="th">확정여부</div>
+            <div class="td">
+              <select class="ipt notDel uiAct">
+                <option value="">전체</option>
+                <option value="">확정</option>
+                <option value="">미확정</option>
+              </select>
+            </div>
+          </li>
+          <li class="">
+            <div class="th">사원코드</div>
+            <div class="td">
+              <input type="text" class="ipt" placeholder="사원코드 입력">
+            </div>
+          </li>
+        </ul>
+
+        <div class="btn_wrap">
+          <button type="button" class="btn_white" id="searchReset">초기화</button>
+          <button type="button" class="btn_primary">조회</button>
+        </div>
+        <div>
+          <div class="sort_wrap">
+            <div class="sort">
+              <h2 class="tit02">업로드 확정</h2>
+              <ul class="count ml20">
+                <li>총 <span class="count_num count_num_accent" id="pdtListCnt">0</span>건</li>
+                <li id="pdtPageInfo"><span class="count_num count_num_accent">1</span>/100페이지</li>
+                <input type="hidden" name="currentPageNo" value="1">
+              </ul>
+            </div>
+            <div class="sortRight">
+              <!-- 24 HL3 SFA 추가 -->
+              <button type="button" class="btn_white_round m">확정</button>
+              <button type="button" class="btn_white_round m">확정취소</button>
+              <button type="button" class="btn_white_round m">다운로드</button>
+              <!-- //24 HL3 SFA 추가 -->
+            </div>
+          </div>
+          
+				  <div class="tabl_area">
+					<!-- 조회 테이블 (상품)-->
+					<table>
+						<caption></caption>
+						<colgroup>
+							<col style="width: 7%;"> 
+							<col style="width: 7%;">
+							<col style="width: 12%;">
+							<col style="width: auto;">
+							<col style="width: 10%;">
+							<col style="width: 10%;">
+							<col style="width: 8%;">
+							<col style="width: 13%;">
+						</colgroup>
+						<thead>
+							<tr>
+								<th scope="col">선택</th>
+								<th scope="col"><span>번호</span></th>
+								<th scope="col"><span>사원코드</span></th>
+								<th scope="col"><span>파일명</span></th>
+								<th scope="col"><span>재직구분</span></th>
+								<th scope="col"><span>확정여부</span></th>
+								<th scope="col"><span>상태</span></th>
+								<th scope="col"><span>등록일</span></th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td><span class="single"><input type="checkbox" class="ipt notDel" name="" id="check_1"><label for="check_1"></label></span></td><!-- 25.02.11 추가 -->
+								<td>1</td>
+								<td>G7122022</td>
+								<td class="txt_l">2035년 GRM 연말정산 원천징수영수증_김하나(G7122022)</td>
+								<td>위촉</td>
+								<td>미확정</td>
+								<td>정상</td>
+								<td>2026.12.12</td>
+							</tr>
+							<tr>
+								<td><span class="single"><input type="checkbox" class="ipt notDel" name="" id="check_1"><label for="check_1"></label></span></td><!-- 25.02.11 추가 -->
+								<td>2</td>
+								<td>G7122022</td>
+								<td class="txt_l">2035년 GRM 연말정산 원천징수영수증_김하나(G7122022)</td>
+								<td>위촉</td>
+								<td>확정</td>
+								<td>정상</td>
+								<td>2026.12.12</td>
+							</tr>
+						</tbody>
+					</table>
+        </div>
+
+      </div>
+
+      <!-- ★★★★ 퍼블리셔 페이지 내용 끝 (e) -->
+    </div><!-- container (e) -->
+    <!-- 22.07.21 개발이슈로 footer 삭제 -->
+    <!-- <div class="footer"></div> -->
+  </div>
+</body>
+
+</html>

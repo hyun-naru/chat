@@ -22477,3 +22477,8 @@ button.swiper-pagination-bullet-active:before {
   color: #008e71;
   cursor: pointer;
 }
+
+/* 연말정산 */
+.minW300 {
+  min-width: 300px !important;
+}
