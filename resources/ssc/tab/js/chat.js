@@ -734,14 +734,58 @@ window.receiveMessage = function(text) {
     appendMessage(text, 'received');
 };
 
+// window.appendMessage = function(text, type) {
+//     const chatMessages = document.getElementById('chatMessages');
+//     if (!chatMessages) return;
+
+//     const messageDiv = document.createElement('div');
+//     messageDiv.classList.add('message', type);
+//     messageDiv.textContent = text;
+    
+//     chatMessages.appendChild(messageDiv);
+//     chatMessages.scrollTop = chatMessages.scrollHeight;
+// };
+// 마크다운 렌더링 (HTML에 들여쓰기된 텍스트도 처리)
+window.renderMarkdown = function(el) {
+    if (!el || !window.marked || !window.DOMPurify) return;
+    const raw = el.textContent.replace(/\r/g, '');
+    const lines = raw.split('\n');
+    // 공통 들여쓰기 제거 (4칸 이상이면 마크다운이 코드 블록으로 인식하므로 필수)
+    const indents = lines.filter(function(l) { return l.trim(); })
+        .map(function(l) { return l.match(/^\s*/)[0].length; });
+    const min = indents.length ? Math.min.apply(null, indents) : 0;
+    const text = lines.map(function(l) { return l.slice(min); }).join('\n').trim();
+
+    const opts = { breaks: true };
+    const html = marked.parse ? marked.parse(text, opts) : marked(text, opts);
+    el.classList.add('markdown-body');
+    el.innerHTML = DOMPurify.sanitize(html, { ADD_ATTR: ['target'] });
+    el.querySelectorAll('a').forEach(function(a) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+    });
+};
+
 window.appendMessage = function(text, type) {
     const chatMessages = document.getElementById('chatMessages');
     if (!chatMessages) return;
 
     const messageDiv = document.createElement('div');
     messageDiv.classList.add('message', type);
-    messageDiv.textContent = text;
-    
+    messageDiv.textContent = text;                 // 우선 텍스트로 넣고
+    if (type === 'received') window.renderMarkdown(messageDiv);   // 답변만 마크다운 변환
+
     chatMessages.appendChild(messageDiv);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 };
+
+// 페이지에 미리 들어 있는 답변 말풍선도 변환 (실제 연동 시 이 부분은 필요 없음)
+function initStaticMarkdown() {
+    document.querySelectorAll('#chatMessages .message.received:not(.docs-notice):not(.markdown-body)')
+        .forEach(window.renderMarkdown);
+}
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStaticMarkdown);
+} else {
+    initStaticMarkdown();
+}
