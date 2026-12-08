@@ -141,6 +141,7 @@ var headerHTML =
             <li><a href="javascript:void(0);" class="url_not">월별 수수료 조회</a></li>
             <li><a href="./resources/pub/html/at/PAT03010100.html">개인별 수수료 조회</a></li>
             <li><a href="./resources/pub/html/at/PAT03030100.html">GA 월별 수수료 조회</a></li>
+            <li><a href="./resources/pub/html/at/PAT03030600.html">연말정산 결과조회</a></li>
           </ul>
         </div>
       </div>
@@ -220,6 +221,15 @@ var headerHTML =
           <ul class="gnb_tab_sub_cell">
             <li><a href="./resources/pub/html/ad/PAD09010100M.html">수익자동의정보 변경</a></li>
           </ul>
+          <ul class="gnb_tab_sub_cell">
+            <li><a href="./resources/pub/html/ad/PAD13010100.html">예외처리</a></li>
+          </ul>
+          <ul class="gnb_tab_sub_cell">
+            <li><a href="javascript:void(0);" class="url_not">연말정산</a></li>
+            <li><a href="./resources/pub/html/ad/PAD14010100.html">연말정산 관리자등록</a></li>
+            <li><a href="./resources/pub/html/ad/PAD14010200.html">연말정산 업로드</a></li>
+            <li><a href="./resources/pub/html/ad/PAD14010300.html">연말정산 조회</a></li>
+          </ul>
         </div>
       </div>
     </li>
@@ -271,11 +281,6 @@ var headerHTML =
             <li><a href="./resources/pub/html/ga/PGA07010300.html">시책명세서</a></li>
             <li><a href="./resources/pub/html/ga/PGA07010400.html">조회 제한 관리</a></li>
             <li><a href="./resources/pub/html/ga/PGA07010500.html">팝업 관리</a></li>
-          </ul>
-          <ul class="gnb_tab_sub_cell">
-            <li><a href="javascript:void(0);" class="url_not">연말정산</a></li>
-            <li><a href="./resources/pub/html/ga/PGA08010100.html">연말정산 업로드</a></li>
-            <li><a href="./resources/pub/html/ga/PGA08010200.html">연말정산 조회</a></li>
           </ul>
         </div>
       </div>

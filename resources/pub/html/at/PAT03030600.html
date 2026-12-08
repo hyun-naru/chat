@@ -53,7 +53,7 @@
       <div class="section">
         <h1 class="tit01 mb0">GRM 연말정산 조회</h1>
 
-        <ul class="formList div3 mt80">
+        <ul class="formList div2 mt80">
           <li>
             <div class="th">년도</div>
             <div class="td">
@@ -62,6 +62,17 @@
                 <option value="">2025</option>
                 <option value="">2026</option>
                 <option value="">2027</option>
+              </select>
+            </div>
+          </li>
+          <li>
+            <div class="th">채널</div>
+            <div class="td">
+              <!-- 통합관리자는 활성화, 채널관리자는 각채널로 고정 비활성화 -->
+              <select class="ipt notDel uiAct">
+                <option value="">전체</option>
+                <option value="">GA</option>
+                <option value="">HB</option>
               </select>
             </div>
           </li>
@@ -97,13 +108,6 @@
                 <input type="hidden" name="currentPageNo" value="1">
               </ul>
             </div>
-            <div class="sortRight">
-              <!-- 24 HL3 SFA 추가 -->
-              <button type="button" class="btn_white_round m">확정</button>
-              <button type="button" class="btn_white_round m">확정취소</button>
-              <button type="button" class="btn_white_round m">다운로드</button>
-              <!-- //24 HL3 SFA 추가 -->
-            </div>
           </div>
           
 				  <div class="tabl_area">
@@ -111,52 +115,92 @@
 					<table>
 						<caption></caption>
 						<colgroup>
-							<col style="width: 7%;"> 
-							<col style="width: 7%;">
 							<col style="width: 12%;">
 							<col style="width: auto;">
 							<col style="width: 10%;">
 							<col style="width: 10%;">
-							<col style="width: 8%;">
+							<col style="width: 13%;">
 							<col style="width: 13%;">
 						</colgroup>
 						<thead>
 							<tr>
-								<th scope="col">선택</th>
-								<th scope="col"><span>번호</span></th>
 								<th scope="col"><span>사원코드</span></th>
 								<th scope="col"><span>파일명</span></th>
-								<th scope="col"><span>재직구분</span></th>
+								<th scope="col"><span>정산구분</span></th>
 								<th scope="col"><span>확정여부</span></th>
-								<th scope="col"><span>상태</span></th>
 								<th scope="col"><span>등록일</span></th>
+								<th scope="col"><span>다운로드</span></th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<td><span class="single"><input type="checkbox" class="ipt notDel" name="" id="check_1"><label for="check_1"></label></span></td><!-- 25.02.11 추가 -->
-								<td>1</td>
 								<td>G7122022</td>
-								<td class="txt_l">2035년 GRM 연말정산 원천징수영수증_김하나(G7122022)</td>
-								<td>위촉</td>
+								<td class="txt_l">2035년_GA_연말정산 원천징수영수증_김하나(G7122022)</td>
+								<td>연말</td>
 								<td>미확정</td>
-								<td>정상</td>
 								<td>2026.12.12</td>
+								<td>
+                  <button type="button" class="btn_white_round m">다운로드</button>
+                </td>
 							</tr>
 							<tr>
-								<td><span class="single"><input type="checkbox" class="ipt notDel" name="" id="check_1"><label for="check_1"></label></span></td><!-- 25.02.11 추가 -->
-								<td>2</td>
 								<td>G7122022</td>
-								<td class="txt_l">2035년 GRM 연말정산 원천징수영수증_김하나(G7122022)</td>
-								<td>위촉</td>
+								<td class="txt_l">2035년_HB_연말정산 원천징수영수증_김하나(G7122022)</td>
+								<td>연말</td>
 								<td>확정</td>
-								<td>정상</td>
 								<td>2026.12.12</td>
+								<td>
+                  <button type="button" class="btn_white_round m">다운로드</button>
+                </td>
+							</tr>
+							<tr>
+								<td>G7122022</td>
+								<td class="txt_l">2035년_GA_연말정산 원천징수영수증_김하나(G7122022)</td>
+								<td>연말</td>
+								<td>미확정</td>
+								<td>2026.12.12</td>
+								<td>
+                  <button type="button" class="btn_white_round m">다운로드</button>
+                </td>
+							</tr>
+							<tr>
+								<td>G7122022</td>
+								<td class="txt_l">2035년_HB_연말정산 원천징수영수증_김하나(G7122022)</td>
+								<td>중도</td>
+								<td>확정</td>
+								<td>2026.12.12</td>
+								<td>
+                  <button type="button" class="btn_white_round m">다운로드</button>
+                </td>
 							</tr>
 						</tbody>
 					</table>
         </div>
 
+        <ul class="faqList" data-single="true">
+          <li class="no_data">
+            조회 결과가 없습니다.
+          </li>
+        </ul>
+        
+        <div class="pagination" role="navigation" aria-label="페이지 선택 영역">
+          <button type="button" class="icoBtn_first" aria-label="처음"></button>
+          <button type="button" class="icoBtn_prev" aria-label="이전"></button>
+          <ul>
+            <li class="on"><em><span class="blind">현재 페이지</span>1</em></li>
+            <li><a href="#"><span class="blind">페이지</span>2</a></li>
+            <li><a href="#"><span class="blind">페이지</span>3</a></li>
+            <li><a href="#"><span class="blind">페이지</span>4</a></li>
+            <li><a href="#"><span class="blind">페이지</span>5</a></li>
+            <li><a href="#"><span class="blind">페이지</span>6</a></li>
+            <li><a href="#"><span class="blind">페이지</span>7</a></li>
+            <li><a href="#"><span class="blind">페이지</span>8</a></li>
+            <li><a href="#"><span class="blind">페이지</span>9</a></li>
+            <li><a href="#"><span class="blind">페이지</span>10</a></li>
+          </ul>
+          <button type="button" class="icoBtn_next" aria-label="다음"></button>
+          <button type="button" class="icoBtn_last" aria-label="마지막"></button>
+        </div>
       </div>
 
       <!-- ★★★★ 퍼블리셔 페이지 내용 끝 (e) -->
