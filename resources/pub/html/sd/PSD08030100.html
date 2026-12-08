@@ -51,7 +51,6 @@
         <div class="tabl_area" >
           <table>
             <colgroup>
-              <col style="width: 30%;">
               <col style="width: auto;">
               <col style="width: auto;">
             </colgroup>
@@ -59,19 +58,16 @@
               <tr>
                 <th><span>담당자(사번)</span></th>
                 <th><span>등록일</span></th>
-                <th><span>최종수정일</span></th>
               </tr>
             </thead>
             <tbody id="managerTableBody">
               <tr>
                 <td><a href="#none" class="links" data-emp-id="123456" data-emp-name="홍길동">홍길동(123456)</a></td>
                 <td>2022.01.01</td>
-                <td>2022.09.10</td>
               </tr>
               <tr>
                 <td><a href="#none" class="links" data-emp-id="654321" data-emp-name="김철수">김철수(654321)</a></td>
                 <td>2022.01.02</td>
-                <td>2022.09.11</td>
               </tr>
             </tbody>
           </table>
@@ -185,7 +181,6 @@
                 const newRowHtml = `
                     <tr>
                       <td><a href="#none" class="links" data-emp-id="${inputId}" data-emp-name="${inputName}">${inputName}(${inputId})</a></td>
-                      <td>${today}</td>
                       <td>${today}</td>
                     </tr>
                 `;
