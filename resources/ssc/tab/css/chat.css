@@ -417,7 +417,19 @@
     box-shadow: 0 3px 10px rgba(0, 133, 126, 0.25);
     border-radius: 18px 18px 4px 18px;
 }
-
+/* 상품 Q&A 종료 안내 */
+.message.qna-end-notice {
+    border: 1px solid #00695c;
+    border-left: 5px solid #00695c;
+    color: #263238;
+}
+.message.qna-end-notice strong {
+    color: #00695c;
+    font-weight: 700;
+}
+.message.qna-end-notice p:first-child strong {
+    font-size: 1.05em;
+}
 .chat-input-area {
     display: flex;
     padding: 12px 16px;
