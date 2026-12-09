@@ -403,7 +403,13 @@ window.initChat = function() {
                 }, 300);
                 return;
             }
-
+            // 1-2. 첫 단계(data-step="2")로 이동: 현재 진행 중인 플로우 기준
+            if (btn.classList.contains('prev-first')) {
+                showFlowLoading(() => {
+                    renderStep(currentMenuId, 2);
+                }, 300);
+                return;
+            }
             // 2. 이전 버튼 클릭
             if (btn.classList.contains('btn-prev')) {
                 showFlowLoading(() => {
