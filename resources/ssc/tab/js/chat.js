@@ -306,7 +306,7 @@ window.initChat = function() {
     // 처음으로 버튼
     if (btnBack) {
         btnBack.onclick = function() {
-            endProductQna();//Q&A종료          
+            endProductQna();//Q&A종료    1209      
             showFlowLoading(() => {
                 renderStep(null, 1);
             }, 300);
@@ -399,7 +399,7 @@ window.initChat = function() {
 
             // 1-1. 처음으로 버튼 클릭
             if (btn.classList.contains('btn-home')) {
-                endProductQna();//Q&A종료          
+                endProductQna();//Q&A종료      1209    
                 showFlowLoading(() => {
                     renderStep(null, 1);
                 }, 300);
@@ -414,7 +414,7 @@ window.initChat = function() {
             }
             // 2. 이전 버튼 클릭
             if (btn.classList.contains('btn-prev')) {
-                endProductQna();//Q&A종료   
+                endProductQna();//Q&A종료   1209
                 showFlowLoading(() => {
                     if (currentStep > 1) {
                         renderStep(currentMenuId, currentStep - 1);
@@ -643,7 +643,7 @@ window.initChat = function() {
     window.initPagingFit = observeAll;   // 페이징을 동적으로 그린 뒤에 호출
     */
 
-    // 상품 Q&A 종료 처리: 선택 문서 초기화 + 채팅에 종료 안내
+    // 상품 Q&A 종료 처리: 선택 문서 초기화 + 채팅에 종료 안내 1209
     function endProductQna() {
         if (currentMenuId !== 'REQ-CH-013') return;      // 013 한정
 
