@@ -90,7 +90,7 @@
                             <div class="btn-area">
                                 <button type="button" id="REQ-CH-002" class="btn_white l">모니터링 결과</button>
                                 <!-- <button type="button" id="REQ-CH-003" class="btn_white l">반송</button> -->
-                                <button type="button" id="REQ-CH-004" class="btn_white l">청약철회 요청</button>
+                                <button type="button" id="REQ-CH-004" class="btn_white l">청약철회 신속 처리</button><!-- 2026.12.16 -->
                                 <button type="button" id="REQ-CH-005" class="btn_white l">가입설계서 재발송</button>
                                 <button type="button" id="REQ-CH-012" class="btn_white l">사용인 확인</button>
                                 <button type="button" id="REQ-CH-024" class="btn_white l">보완건 조회</button>
@@ -115,18 +115,45 @@
                                 <!-- //2026.11.26 -->
                                 <!-- //2026.11.17 -->
                             </div>
-                            <div class="iptWrap search active_searchBtn">
+                            <!-- 2026.12.16 -->
+                            <div class="search-item chage-inp">
+                                <select class="ipt" title="검색 조건 선택">
+                                    <option value="0" selected>증권번호</option>
+                                    <option value="1">계약자명</option>
+                                    <option value="2">판매인</option><!-- 판매인 검색조건 이름으로-->
+                                </select>
+                                <div class="iptWrap search active_searchBtn">
+                                    <input type="text" class="ipt search active_searchBtn uiAct" placeholder="증권번호"
+                                    title="증권번호 검색">
+                                    <button type="button" class="icoBtn_search" aria-label="검색"></button>
+                                    <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
+                                </div>
+                                <div class="iptWrap search active_searchBtn">
+                                    <input type="text" class="ipt search active_searchBtn uiAct" placeholder="예: 김하나"
+                                    title="계약자명 검색">
+                                    <button type="button" class="icoBtn_search" aria-label="검색"></button>
+                                    <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
+                                </div>
+                                <div class="iptWrap search active_searchBtn">
+                                    <input type="text" class="ipt search active_searchBtn uiAct" placeholder="판매인 입력"
+                                    title="판매인 검색">
+                                    <button type="button" class="icoBtn_search" aria-label="검색"></button>
+                                    <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
+                                </div>
+                            </div>
+                            <!-- <div class="iptWrap search active_searchBtn">
                                 <input type="text" class="ipt search active_searchBtn uiAct" placeholder="증권번호" title="증권번호 검색">
                                 <button type="button" class="icoBtn_search" aria-label="검색"></button>
                                 <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
-                            </div>
+                            </div> -->
+                            <!-- //2026.12.16 -->
                             <!-- 검색결과 없을 경우 2026.11.04 -->
                             <div class="noData">검색 결과가 없습니다.</div><!-- 2026.11.17 -->
                             <!-- //검색결과 없을 경우 2026.11.04 -->
                             <div class="list-btn">
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>1234567890</span> / <span>김하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>김하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <span class="info"><span>피보험자 : </span><span>김이나</span></span>
                                     <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
@@ -141,7 +168,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>1234567890</span> / <span>김하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>김하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
                                     <!-- //2026.11.26 -->
@@ -155,7 +182,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>1234567890</span> / <span>김하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>김하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <span class="info"><span>피보험자 : </span><span>김이나</span></span>
                                     <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
@@ -170,7 +197,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>1234567890</span> / <span>김하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>김하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
                                     <!-- //2026.11.26 -->
@@ -184,7 +211,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>1234567890</span> / <span>김하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>김하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <span class="info"><span>피보험자 : </span><span>김이나</span></span>
                                     <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
@@ -199,7 +226,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>1234567890</span> / <span>김하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>김하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
                                     <!-- //2026.11.26 -->
@@ -213,7 +240,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>1234567890</span> / <span>김하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>김하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <span class="info"><span>피보험자 : </span><span>김이나</span></span>
                                     <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
@@ -228,7 +255,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>1234567890</span> / <span>김하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>김하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
                                     <!-- //2026.11.26 -->
@@ -242,7 +269,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>1234567890</span> / <span>김하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>김하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <span class="info"><span>피보험자 : </span><span>김이나</span></span>
                                     <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
@@ -257,7 +284,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>1234567890</span> / <span>김하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>김하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
                                     <!-- //2026.11.26 -->
@@ -283,228 +310,6 @@
                                 <button type="button" class="icoBtn_next" aria-label="다음"></button>
                                 <button type="button" class="icoBtn_last" aria-label="마지막"></button>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- [REQ-CH-003] 반송 -->
-                    <div class="flow-box menu-box" id="menu-REQ-CH-003-step2" data-menu="REQ-CH-003" data-step="2">
-                        <div class="flow-content">
-                            <div class="q-box">
-                                반송을 신청할 계약을 선택해 주세요.
-                            </div>
-                            <div class="iptWrap search active_searchBtn">
-                                <input type="text" class="ipt search active_searchBtn uiAct" placeholder="증권번호" title="증권번호 검색">
-                                <button type="button" class="icoBtn_search" aria-label="검색"></button>
-                                <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
-                            </div>
-                            <div class="list-btn">
-                                <div>
-                                    <input type="radio" name="selectItem3" id="item_003_1" class="blind">
-                                    <label for="item_003_1" class="btn-label">
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
-                                        <span class="info"><span>계약자 : </span><span>이하나(800303/여)</span></span>
-                                        <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                        <span class="info"><span>판매인 : </span><span>김하나(G7001123)</span></span>
-                                        <span class="info"><span>청약일 : </span><span>YYMMDD</span></span>
-                                        <span class="info"><span>보완상태 : </span><span>대기</span></span>
-                                        <span class="tit"><span>심사자 : </span><span>심사자(G7001123)</span></span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input type="radio" name="selectItem3" id="item_003_2" class="blind">
-                                    <label for="item_003_2" class="btn-label">
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
-                                        <span class="info"><span>계약자 : </span><span>이하나(800303/여)</span></span>
-                                        <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                        <span class="info"><span>판매인 : </span><span>김하나(G7001123)</span></span>
-                                        <span class="info"><span>청약일 : </span><span>YYMMDD</span></span>
-                                        <span class="info"><span>보완상태 : </span><span>심사중</span></span>
-                                        <span class="tit"><span>심사자 : </span><span>-</span></span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input type="radio" name="selectItem3" id="item_003_3" class="blind">
-                                    <label for="item_003_3" class="btn-label">
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
-                                        <span class="info"><span>계약자 : </span><span>이하나(800303/여)</span></span>
-                                        <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                        <span class="info"><span>판매인 : </span><span>김하나(G7001123)</span></span>
-                                        <span class="info"><span>청약일 : </span><span>YYMMDD</span></span>
-                                        <span class="info"><span>보완상태 : </span><span>대기</span></span>
-                                        <span class="tit"><span>심사자 : </span><span>심사자(G7001123)</span></span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input type="radio" name="selectItem3" id="item_003_4" class="blind">
-                                    <label for="item_003_4" class="btn-label">
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
-                                        <span class="info"><span>계약자 : </span><span>이하나(800303/여)</span></span>
-                                        <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                        <span class="info"><span>판매인 : </span><span>김하나(G7001123)</span></span>
-                                        <span class="info"><span>청약일 : </span><span>YYMMDD</span></span>
-                                        <span class="info"><span>보완상태 : </span><span>심사중</span></span>
-                                        <span class="tit"><span>심사자 : </span><span>-</span></span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input type="radio" name="selectItem3" id="item_003_5" class="blind">
-                                    <label for="item_003_5" class="btn-label">
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
-                                        <span class="info"><span>계약자 : </span><span>이하나(800303/여)</span></span>
-                                        <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                        <span class="info"><span>판매인 : </span><span>김하나(G7001123)</span></span>
-                                        <span class="info"><span>청약일 : </span><span>YYMMDD</span></span>
-                                        <span class="info"><span>보완상태 : </span><span>대기</span></span>
-                                        <span class="tit"><span>심사자 : </span><span>심사자(G7001123)</span></span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input type="radio" name="selectItem3" id="item_003_6" class="blind">
-                                    <label for="item_003_6" class="btn-label">
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
-                                        <span class="info"><span>계약자 : </span><span>이하나(800303/여)</span></span>
-                                        <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                        <span class="info"><span>판매인 : </span><span>김하나(G7001123)</span></span>
-                                        <span class="info"><span>청약일 : </span><span>YYMMDD</span></span>
-                                        <span class="info"><span>보완상태 : </span><span>심사중</span></span>
-                                        <span class="tit"><span>심사자 : </span><span>-</span></span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input type="radio" name="selectItem3" id="item_003_7" class="blind">
-                                    <label for="item_003_7" class="btn-label">
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
-                                        <span class="info"><span>계약자 : </span><span>이하나(800303/여)</span></span>
-                                        <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                        <span class="info"><span>판매인 : </span><span>김하나(G7001123)</span></span>
-                                        <span class="info"><span>청약일 : </span><span>YYMMDD</span></span>
-                                        <span class="info"><span>보완상태 : </span><span>대기</span></span>
-                                        <span class="tit"><span>심사자 : </span><span>심사자(G7001123)</span></span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input type="radio" name="selectItem3" id="item_003_8" class="blind">
-                                    <label for="item_003_8" class="btn-label">
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
-                                        <span class="info"><span>계약자 : </span><span>이하나(800303/여)</span></span>
-                                        <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                        <span class="info"><span>판매인 : </span><span>김하나(G7001123)</span></span>
-                                        <span class="info"><span>청약일 : </span><span>YYMMDD</span></span>
-                                        <span class="info"><span>보완상태 : </span><span>심사중</span></span>
-                                        <span class="tit"><span>심사자 : </span><span>-</span></span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input type="radio" name="selectItem3" id="item_003_9" class="blind">
-                                    <label for="item_003_9" class="btn-label">
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
-                                        <span class="info"><span>계약자 : </span><span>이하나(800303/여)</span></span>
-                                        <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                        <span class="info"><span>판매인 : </span><span>김하나(G7001123)</span></span>
-                                        <span class="info"><span>청약일 : </span><span>YYMMDD</span></span>
-                                        <span class="info"><span>보완상태 : </span><span>대기</span></span>
-                                        <span class="tit"><span>심사자 : </span><span>심사자(G7001123)</span></span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input type="radio" name="selectItem3" id="item_003_10" class="blind">
-                                    <label for="item_003_10" class="btn-label">
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
-                                        <span class="info"><span>계약자 : </span><span>이하나(800303/여)</span></span>
-                                        <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                        <span class="info"><span>판매인 : </span><span>김하나(G7001123)</span></span>
-                                        <span class="info"><span>청약일 : </span><span>YYMMDD</span></span>
-                                        <span class="info"><span>보완상태 : </span><span>심사중</span></span>
-                                        <span class="tit"><span>심사자 : </span><span>-</span></span>
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="pagination" role="navigation" aria-label="페이지 선택 영역">
-                                <button type="button" class="icoBtn_first" aria-label="처음"></button>
-                                <button type="button" class="icoBtn_prev" aria-label="이전"></button>
-                                <ul>
-                                    <li class="on"><em><span class="blind">현재 페이지</span>1</em></li>
-                                    <li><a href="#"><span class="blind">페이지</span>2</a></li>
-                                    <li><a href="#"><span class="blind">페이지</span>3</a></li>
-                                    <li><a href="#"><span class="blind">페이지</span>4</a></li>
-                                    <li><a href="#"><span class="blind">페이지</span>5</a></li>
-                                </ul>
-                                <button type="button" class="icoBtn_next" aria-label="다음"></button>
-                                <button type="button" class="icoBtn_last" aria-label="마지막"></button>
-                            </div>
-                        </div>
-                        <div class="btn-area action-btn">
-                            <button type="button" class="btn_white l btn-prev">이전</button>
-                            <button type="button" class="btn_primary l btn-next">확인</button>
-                        </div>
-                    </div>
-                    <div class="flow-box menu-box" id="menu-REQ-CH-003-step3" data-menu="REQ-CH-003" data-step="3">
-                        <div class="flow-content">
-                            <div class="q-box">
-                                반송 신청 정보를 확인하고<br>
-                                전달 내용을 입력해 주세요.
-                            </div>
-                            <div>
-                                <ul class="formList">
-                                    <li>
-                                        <div class="th">증권번호</div>
-                                        <div class="td">
-                                            12345678
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="th">계약자</div>
-                                        <div class="td">
-                                            이하나(800303/여)
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="th">신청일</div>
-                                        <div class="td">
-                                            2026.11.11
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="th">판매인</div>
-                                        <div class="td">
-                                            김하나(G7001123)
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="th">신청자</div>
-                                        <div class="td">
-                                            김하나(G7001123)
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="th">심사자</div>
-                                        <div class="td">
-                                            심사자(G7001123)
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="th">전달 내용</div>
-                                        <div class="td">
-                                            <div class="iptWrap full">
-                                                <!-- 2026.12.11 -->
-                                                <textarea class="ipt" placeholder="내용을 입력해 주세요. (최대 200자)"></textarea>
-                                                <p class="byteTxt"><span class="num">0</span> / <span>200</span></p>
-                                                <!-- //2026.12.11 -->
-                                            </div>
-                                        </div>
-                                    </li>
-
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="btn-area action-btn">
-                            <button type="button" class="btn_white l btn-prev">이전</button>
-                            <button type="button" class="btn_primary l btn-next">확인</button>
-                        </div>
-                    </div>
-                    <div class="flow-box menu-box" id="menu-REQ-CH-003-step4" data-menu="REQ-CH-003" data-step="4">
-                        <div class="flow-content">
-                            <div class="q-box">요청하신 반송 신청이 완료되었습니다.</div>
                         </div>
                     </div>
                     <!-- [REQ-CH-004] 청약철회 -->
@@ -528,61 +333,61 @@
                                 <div>
                                     <input type="radio" name="selectItem4" id="item_004_1" class="blind">
                                     <label for="item_004_1" class="btn-label">
-                                        <span class="tit"><span>1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
+                                        <span class="tit"><span class="policy-number2">1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
                                     </label>
                                 </div>
                                 <div>
                                     <input type="radio" name="selectItem4" id="item_004_2" class="blind">
                                     <label for="item_004_2" class="btn-label">
-                                        <span class="tit"><span>1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
+                                        <span class="tit"><span class="policy-number2">1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
                                     </label>
                                 </div>
                                 <div>
                                     <input type="radio" name="selectItem4" id="item_004_3" class="blind">
                                     <label for="item_004_3" class="btn-label">
-                                        <span class="tit"><span>1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
+                                        <span class="tit"><span class="policy-number2">1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
                                     </label>
                                 </div>
                                 <div>
                                     <input type="radio" name="selectItem4" id="item_004_4" class="blind">
                                     <label for="item_004_4" class="btn-label">
-                                        <span class="tit"><span>1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
+                                        <span class="tit"><span class="policy-number2">1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
                                     </label>
                                 </div>
                                 <div>
                                     <input type="radio" name="selectItem4" id="item_004_5" class="blind">
                                     <label for="item_004_5" class="btn-label">
-                                        <span class="tit"><span>1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
+                                        <span class="tit"><span class="policy-number2">1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
                                     </label>
                                 </div>
                                 <div>
                                     <input type="radio" name="selectItem4" id="item_004_6" class="blind">
                                     <label for="item_004_6" class="btn-label">
-                                        <span class="tit"><span>1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
+                                        <span class="tit"><span class="policy-number2">1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
                                     </label>
                                 </div>
                                 <div>
                                     <input type="radio" name="selectItem4" id="item_004_7" class="blind">
                                     <label for="item_004_7" class="btn-label">
-                                        <span class="tit"><span>1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
+                                        <span class="tit"><span class="policy-number2">1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
                                     </label>
                                 </div>
                                 <div>
                                     <input type="radio" name="selectItem4" id="item_004_8" class="blind">
                                     <label for="item_004_8" class="btn-label">
-                                        <span class="tit"><span>1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
+                                        <span class="tit"><span class="policy-number2">1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
                                     </label>
                                 </div>
                                 <div>
                                     <input type="radio" name="selectItem4" id="item_004_9" class="blind">
                                     <label for="item_004_9" class="btn-label">
-                                        <span class="tit"><span>1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
+                                        <span class="tit"><span class="policy-number2">1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
                                     </label>
                                 </div>
                                 <div>
                                     <input type="radio" name="selectItem4" id="item_004_10" class="blind">
                                     <label for="item_004_10" class="btn-label">
-                                        <span class="tit"><span>1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
+                                        <span class="tit"><span class="policy-number2">1234567890</span> / <span>김하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.26 -->
                                     </label>
                                 </div>
                             </div>
@@ -711,17 +516,45 @@
                                 최근 3개월 내역만 조회하실 수 있습니다.
                                 <!-- //2026.11.26 -->
                             </div>
-                            <div class="iptWrap search active_searchBtn">
+                            
+                            <!-- 2026.12.16 -->
+                            <div class="search-item chage-inp">
+                                <select class="ipt" title="검색 조건 선택">
+                                    <option value="0" selected>증권번호</option>
+                                    <option value="1">계약자명</option>
+                                    <option value="2">판매인</option><!-- 판매인 검색조건 이름으로-->
+                                </select>
+                                <div class="iptWrap search active_searchBtn">
+                                    <input type="text" class="ipt search active_searchBtn uiAct" placeholder="증권번호"
+                                    title="증권번호 검색">
+                                    <button type="button" class="icoBtn_search" aria-label="검색"></button>
+                                    <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
+                                </div>
+                                <div class="iptWrap search active_searchBtn">
+                                    <input type="text" class="ipt search active_searchBtn uiAct" placeholder="예: 김하나"
+                                    title="계약자명 검색">
+                                    <button type="button" class="icoBtn_search" aria-label="검색"></button>
+                                    <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
+                                </div>
+                                <div class="iptWrap search active_searchBtn">
+                                    <input type="text" class="ipt search active_searchBtn uiAct" placeholder="판매인 입력"
+                                    title="판매인 검색">
+                                    <button type="button" class="icoBtn_search" aria-label="검색"></button>
+                                    <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
+                                </div>
+                            </div>
+                            <!-- <div class="iptWrap search active_searchBtn">
                                 <input type="text" class="ipt search active_searchBtn uiAct" placeholder="증권번호" title="증권번호 검색">
                                 <button type="button" class="icoBtn_search" aria-label="검색"></button>
                                 <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
-                            </div>
+                            </div> -->
+                            <!-- //2026.12.16 -->
                             <div class="list-btn">
                                 <div>
                                     <input type="radio" name="selectItem005" id="item005_1" class="blind">
                                     <label for="item005_1" class="btn-label">
                                         <!-- 2026.11.26 -->
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
+                                        <span class="tit"><span>증권번호 : </span><span class="policy-number2">12345678</span></span>
                                         <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                         <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                         <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
@@ -736,7 +569,7 @@
                                     <input type="radio" name="selectItem005" id="item005_2" class="blind">
                                     <label for="item005_2" class="btn-label">
                                         <!-- 2026.11.26 -->
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
+                                        <span class="tit"><span>증권번호 : </span><span class="policy-number2">12345678</span></span>
                                         <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                         <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                         <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
@@ -751,7 +584,7 @@
                                     <input type="radio" name="selectItem005" id="item005_3" class="blind">
                                     <label for="item005_3" class="btn-label">
                                         <!-- 2026.11.26 -->
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
+                                        <span class="tit"><span>증권번호 : </span><span class="policy-number2">12345678</span></span>
                                         <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                         <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                         <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
@@ -766,7 +599,7 @@
                                     <input type="radio" name="selectItem005" id="item005_4" class="blind">
                                     <label for="item005_4" class="btn-label">
                                         <!-- 2026.11.26 -->
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
+                                        <span class="tit"><span>증권번호 : </span><span class="policy-number2">12345678</span></span>
                                         <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                         <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                         <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
@@ -781,7 +614,7 @@
                                     <input type="radio" name="selectItem005" id="item005_5" class="blind">
                                     <label for="item005_5" class="btn-label">
                                         <!-- 2026.11.26 -->
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
+                                        <span class="tit"><span>증권번호 : </span><span class="policy-number2">12345678</span></span>
                                         <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                         <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                         <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
@@ -796,7 +629,7 @@
                                     <input type="radio" name="selectItem005" id="item005_6" class="blind">
                                     <label for="item005_6" class="btn-label">
                                         <!-- 2026.11.26 -->
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
+                                        <span class="tit"><span>증권번호 : </span><span class="policy-number2">12345678</span></span>
                                         <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                         <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                         <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
@@ -811,7 +644,7 @@
                                     <input type="radio" name="selectItem005" id="item005_7" class="blind">
                                     <label for="item005_7" class="btn-label">
                                         <!-- 2026.11.26 -->
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
+                                        <span class="tit"><span>증권번호 : </span><span class="policy-number2">12345678</span></span>
                                         <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                         <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                         <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
@@ -826,7 +659,7 @@
                                     <input type="radio" name="selectItem005" id="item005_8" class="blind">
                                     <label for="item005_8" class="btn-label">
                                         <!-- 2026.11.26 -->
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
+                                        <span class="tit"><span>증권번호 : </span><span class="policy-number2">12345678</span></span>
                                         <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                         <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                         <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
@@ -841,7 +674,7 @@
                                     <input type="radio" name="selectItem005" id="item005_9" class="blind">
                                     <label for="item005_9" class="btn-label">
                                         <!-- 2026.11.26 -->
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
+                                        <span class="tit"><span>증권번호 : </span><span class="policy-number2">12345678</span></span>
                                         <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                         <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                         <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
@@ -856,7 +689,7 @@
                                     <input type="radio" name="selectItem005" id="item005_10" class="blind">
                                     <label for="item005_10" class="btn-label">
                                         <!-- 2026.11.26 -->
-                                        <span class="tit"><span>증권번호 : </span><span>12345678</span></span>
+                                        <span class="tit"><span>증권번호 : </span><span class="policy-number2">12345678</span></span>
                                         <span class="info"><span>상품명 : </span><span>하나로 누리는 건강보험</span></span>
                                         <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                         <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
@@ -953,72 +786,20 @@
                             </div>
                             <div class="list-btn not-acc">
                                 <div class="btn-label">
-                                    <span class="tit"><span>지점장 : </span><span>박하나(G7209116)</span></span>
-                                    <span class="info"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
-                                    <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
+                                    <!-- 2026.12.16 -->
+                                    <span class="tit info-copy"><span>지점장 : </span><span>박하나(G7209116)</span></span>
+                                    <span class="info info-copy"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
+                                    <!-- //2026.12.16 -->
+									<span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                     <span class="info"><span>본부 : </span><span>에이플러스에셋</span></span>
                                     <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
                                 </div>
                                 <div class="btn-label">
-                                    <span class="tit"><span>부지점장 : </span><span>조하나(G7209117)</span></span>
-                                    <span class="info"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
-                                    <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>본부 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                </div>
-                                <div class="btn-label">
-                                    <span class="tit"><span>지점장 : </span><span>박하나(G7209116)</span></span>
-                                    <span class="info"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
-                                    <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>본부 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                </div>
-                                <div class="btn-label">
-                                    <span class="tit"><span>부지점장 : </span><span>조하나(G7209117)</span></span>
-                                    <span class="info"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
-                                    <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>본부 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                </div>
-                                <div class="btn-label">
-                                    <span class="tit"><span>지점장 : </span><span>박하나(G7209116)</span></span>
-                                    <span class="info"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
-                                    <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>본부 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                </div>
-                                <div class="btn-label">
-                                    <span class="tit"><span>부지점장 : </span><span>조하나(G7209117)</span></span>
-                                    <span class="info"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
-                                    <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>본부 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                </div>
-                                <div class="btn-label">
-                                    <span class="tit"><span>지점장 : </span><span>박하나(G7209116)</span></span>
-                                    <span class="info"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
-                                    <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>본부 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                </div>
-                                <div class="btn-label">
-                                    <span class="tit"><span>부지점장 : </span><span>조하나(G7209117)</span></span>
-                                    <span class="info"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
-                                    <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>본부 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                </div>
-                                <div class="btn-label">
-                                    <span class="tit"><span>지점장 : </span><span>박하나(G7209116)</span></span>
-                                    <span class="info"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
-                                    <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>본부 : </span><span>에이플러스에셋</span></span>
-                                    <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
-                                </div>
-                                <div class="btn-label">
-                                    <span class="tit"><span>부지점장 : </span><span>조하나(G7209117)</span></span>
-                                    <span class="info"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
-                                    <span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
+                                    <!-- 2026.12.16 -->
+									<span class="tit info-copy"><span>부지점장 : </span><span>조하나(G7209117)</span></span>
+                                    <span class="info info-copy"><span>휴대폰번호 : </span><span>010-1234-5678</span></span>
+                                    <!-- //2026.12.16 -->
+									<span class="info"><span>대리점 : </span><span>에이플러스에셋</span></span>
                                     <span class="info"><span>본부 : </span><span>에이플러스에셋</span></span>
                                     <span class="info"><span>지점 : </span><span>에이플러스에셋</span></span>
                                 </div>
@@ -1258,7 +1039,7 @@
                             <div class="list-btn">
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1270,7 +1051,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1282,7 +1063,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1294,7 +1075,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1306,7 +1087,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1318,7 +1099,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1330,7 +1111,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1342,7 +1123,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1354,7 +1135,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1366,7 +1147,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1406,15 +1187,43 @@
                                 <!-- //2026.11.26 -->
                                 <!-- //2026.11.17 -->
                             </div>
-                            <div class="iptWrap search active_searchBtn">
+                            
+                            <!-- 2026.12.16 -->
+                            <div class="search-item chage-inp">
+                                <select class="ipt" title="검색 조건 선택">
+                                    <option value="0" selected>증권번호</option>
+                                    <option value="1">계약자명</option>
+                                    <option value="2">판매인</option><!-- 판매인 검색조건 이름으로-->
+                                </select>
+                                <div class="iptWrap search active_searchBtn">
+                                    <input type="text" class="ipt search active_searchBtn uiAct" placeholder="증권번호"
+                                    title="증권번호 검색">
+                                    <button type="button" class="icoBtn_search" aria-label="검색"></button>
+                                    <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
+                                </div>
+                                <div class="iptWrap search active_searchBtn">
+                                    <input type="text" class="ipt search active_searchBtn uiAct" placeholder="예: 김하나"
+                                    title="계약자명 검색">
+                                    <button type="button" class="icoBtn_search" aria-label="검색"></button>
+                                    <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
+                                </div>
+                                <div class="iptWrap search active_searchBtn">
+                                    <input type="text" class="ipt search active_searchBtn uiAct" placeholder="판매인 입력"
+                                    title="판매인 검색">
+                                    <button type="button" class="icoBtn_search" aria-label="검색"></button>
+                                    <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
+                                </div>
+                            </div>
+                            <!-- <div class="iptWrap search active_searchBtn">
                                 <input type="text" class="ipt search active_searchBtn uiAct" placeholder="증권번호" title="증권번호 검색">
                                 <button type="button" class="icoBtn_search" aria-label="검색"></button>
                                 <button class="icoBtn_del" tabindex="-1"><span class="blind">해당 필드 입력값 삭제</span></button>
-                            </div>
+                            </div> -->
+                            <!-- //2026.12.16 -->
                             <div class="list-btn">
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>이하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <span class="info"><span>피보험자 : </span><span>김이나</span></span>
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1430,7 +1239,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>이하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
@@ -1445,7 +1254,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>이하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <span class="info"><span>피보험자 : </span><span>김이나</span></span>
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1461,7 +1270,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>이하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <span class="info"><span>피보험자 : </span><span>김이나</span></span>
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1477,7 +1286,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>이하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
@@ -1492,7 +1301,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>이하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>                                    <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
@@ -1507,7 +1316,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>이하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <span class="info"><span>피보험자 : </span><span>김이나</span></span>
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1523,7 +1332,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>이하나</span><span class="flag orange">계피상이</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <span class="info"><span>피보험자 : </span><span>김이나</span></span>
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1539,7 +1348,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>이하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
@@ -1554,7 +1363,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">1234567890</span> / <span>이하나</span><span class="flag green">계피동일</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
                                     <span class="info"><span>보험료 : </span><span>100,000</span></span>
@@ -1762,7 +1571,7 @@
                             <div class="list-btn">
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>수금 방법 : </span><span>자동이체</span></span><!-- 2026.11.17 -->
@@ -1773,7 +1582,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1784,7 +1593,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1795,7 +1604,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1806,7 +1615,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1817,7 +1626,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>수금 방법 : </span><span>자동이체</span></span><!-- 2026.11.17 -->
@@ -1828,7 +1637,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1839,7 +1648,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1850,7 +1659,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>
@@ -1861,7 +1670,7 @@
                                 </div>
                                 <div class="btn-label">
                                     <!-- 2026.11.26 -->
-                                    <span class="tit"><span>11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
+                                    <span class="tit"><span class="policy-number">11111134</span> / <span>이하나</span> / <span>박하나(G7273433)</span></span><!-- 2026.11.17 -->
                                     <!-- <span class="info"><span>모집인 : </span><span>임하나(G7273433)</span></span> -->
                                     <!-- //2026.11.26 -->
                                     <span class="info"><span>상품명 : </span><span>(무)하나로 THE 연결된 변액연금보험2</span></span>

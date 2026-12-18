@@ -2284,7 +2284,7 @@
         var simpleHeading = app.querySelector('#simpleTab h2');
         if (simpleHeading) {
             simpleHeading.textContent = '간편 예외 경증질환 검색 (' + Object.keys(SIMPLE_DISEASE_DB).length + '개)';
-            var version = document.createElement('span'); version.className = 'csv-data-version'; version.textContent = '2026년 7월 ver'; simpleHeading.appendChild(version);
+            var version = document.createElement('span'); version.className = 'csv-data-version'; version.textContent = '최종 수정일 2026.12.20'; simpleHeading.appendChild(version);
         }
         var specialHeading = app.querySelector('#specialTab h2'); if (specialHeading) specialHeading.textContent = '(무)하나로누리는 건강보험 특약 보장기준 (' + SPECIAL_DB_NEW.length + '개 항목)';
         ['simpleResult', 'surgeryResult', 'documentsResult', 'disabilityResult', 'cardioResult'].forEach(function (id) { var e = app.getElementById(id); if (e) { e.innerHTML = ''; e.classList.remove('active'); } });

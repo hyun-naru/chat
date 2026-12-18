@@ -136,8 +136,8 @@
   font-weight: var(--base-text-weight-normal, 400);
   color: var(--fgColor-default);
   background-color: var(--bgColor-default);
-  font-family: var(--fontStack-sansSerif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji");
-  font-size: 16px;
+  /* font-family: var(--fontStack-sansSerif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"); */
+  font-size: 1.4rem;
   line-height: 1.5;
   word-wrap: break-word;
 }
@@ -207,7 +207,7 @@
   margin: .67em 0;
   font-weight: var(--base-text-weight-semibold, 600);
   padding-bottom: .3em;
-  font-size: 2em;
+  font-size: 2.25rem;
   border-bottom: 1px solid var(--borderColor-muted);
 }
 
@@ -246,8 +246,8 @@
 .markdown-body kbd,
 .markdown-body pre,
 .markdown-body samp {
-  font-family: monospace;
-  font-size: 1em;
+  /* font-family: monospace; */
+  font-size: 1.2rem;
 }
 
 .markdown-body figure {
@@ -270,7 +270,7 @@
   font: inherit;
   margin: 0;
   overflow: visible;
-  font-family: inherit;
+  /* font-family: inherit; */
   font-size: inherit;
   line-height: inherit;
 }
@@ -419,28 +419,28 @@
 .markdown-body h2 {
   font-weight: var(--base-text-weight-semibold, 600);
   padding-bottom: .3em;
-  font-size: 1.5em;
+  font-size: 2.4rem;
   border-bottom: 1px solid var(--borderColor-muted);
 }
 
 .markdown-body h3 {
   font-weight: var(--base-text-weight-semibold, 600);
-  font-size: 1.25em;
+  font-size: 2rem;
 }
 
 .markdown-body h4 {
   font-weight: var(--base-text-weight-semibold, 600);
-  font-size: 1em;
+  font-size: 1.6rem;
 }
 
 .markdown-body h5 {
   font-weight: var(--base-text-weight-semibold, 600);
-  font-size: .875em;
+  font-size: 1.4rem;
 }
 
 .markdown-body h6 {
   font-weight: var(--base-text-weight-semibold, 600);
-  font-size: .85em;
+  font-size: 1.3rem;
   color: var(--fgColor-muted);
 }
 
@@ -482,15 +482,15 @@
 .markdown-body tt,
 .markdown-body code,
 .markdown-body samp {
-  font-family: var(--fontStack-monospace, ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace);
-  font-size: 12px;
+  /* font-family: var(--fontStack-monospace, ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace); */
+  font-size: 1.2rem;
 }
 
 .markdown-body pre {
   margin-top: 0;
   margin-bottom: 0;
-  font-family: var(--fontStack-monospace, ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace);
-  font-size: 12px;
+  /* font-family: var(--fontStack-monospace, ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace); */
+  font-size: 1.2rem;
   word-wrap: normal;
 }
 
@@ -703,7 +703,7 @@
 .markdown-body dl dt {
   padding: 0;
   margin-top: var(--base-size-16);
-  font-size: 1em;
+  font-size: 1.2rem;
   font-style: italic;
   font-weight: var(--base-text-weight-semibold, 600);
 }
@@ -914,7 +914,7 @@
 .markdown-body .csv-data th {
   padding: 5px;
   overflow: hidden;
-  font-size: 12px;
+  font-size: 1.2rem;
   line-height: 1;
   text-align: left;
   white-space: nowrap;
@@ -946,7 +946,7 @@
 }
 
 .markdown-body .footnotes {
-  font-size: 12px;
+  font-size: 1.2rem;
   color: var(--fgColor-muted);
   border-top: 1px solid var(--borderColor-default);
 }
@@ -982,7 +982,7 @@
 }
 
 .markdown-body .footnotes .data-footnote-backref g-emoji {
-  font-family: monospace;
+  /* font-family: monospace; */
 }
 
 .markdown-body .pl-c {
@@ -1122,8 +1122,8 @@
 .markdown-body g-emoji {
   display: inline-block;
   min-width: 1ch;
-  font-family: "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
-  font-size: 1em;
+  /* font-family: "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"; */
+  font-size: 1.2rem;
   font-style: normal !important;
   font-weight: var(--base-text-weight-normal, 400);
   line-height: 1;

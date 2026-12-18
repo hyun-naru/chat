@@ -91,6 +91,97 @@ window.initAccordion = function(root) {
     });
 };
 
+// 증권번호 복사 (모니터링 결과 REQ-CH-002 카드, 보완건 조회 REQ-CH-024 카드에 삽입)
+function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject) {      // http / 구형 브라우저 대비
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-1000px;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy') ? resolve() : reject(); }
+        catch (err) { reject(err); }
+        document.body.removeChild(ta);
+    });
+}
+
+// 복사 버튼 생성 (공통)
+function createCopyBtn(text, label) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-copy';
+    btn.setAttribute('aria-label', label || ('증권번호 ' + text + ' 복사'));
+    btn.textContent = '복사';
+    btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        e.preventDefault();          // label 안에 있어도 라디오가 선택되지 않게
+        copyText(text).then(function() {
+            btn.textContent = '복사됨';
+            btn.classList.add('done');
+        }).catch(function() {
+            btn.textContent = '복사 실패';
+        }).finally(function() {
+            setTimeout(function() {
+                btn.textContent = '복사';
+                btn.classList.remove('done');
+            }, 1500);
+        });
+    });
+    return btn;
+}
+
+window.initCopyPolicyNo = function(root) {
+    const scope = root || document;
+
+    // 1) 아코디언 카드: 펼침 영역 맨 위에 '증권번호 : 000 [복사]' 줄 추가
+    scope.querySelectorAll('.menu-box .acc-item:not([data-copy])').forEach(function(card) {
+        const numEl = card.querySelector('.acc-head .tit > .policy-number');
+        const inner = card.querySelector('.acc-inner');
+        if (!numEl || !inner) return;
+        const no = numEl.textContent.trim();
+        card.setAttribute('data-copy', '1');
+
+        const row = document.createElement('span');
+        row.className = 'info copy-row';
+        row.innerHTML = '<span>증권번호 : </span><span></span>';
+        row.lastChild.textContent = no;
+        row.appendChild(createCopyBtn(no));
+        inner.insertBefore(row, inner.firstChild);
+    });
+
+    // 2) 선택 카드(라디오 등): .policy-number2 바로 뒤에 복사 버튼
+    scope.querySelectorAll('.menu-box .policy-number2:not([data-copy])').forEach(function(numEl) {
+        const no = numEl.textContent.trim();
+        if (!no) return;
+        numEl.setAttribute('data-copy', '1');
+        numEl.insertAdjacentElement('afterend', createCopyBtn(no));
+    });
+
+    // 3) 여러 줄 묶음 복사: .info-copy 줄들을 한 번에 복사 (예: 사용인 확인)
+    const COPY_WITH_LABEL = true;   // true면 '지점장 : 박하나', falsesms 박하나 처럼 항목명 포함
+    scope.querySelectorAll('.menu-box .btn-label:not([data-copy-rows])').forEach(function(card) {
+        const rows = card.querySelectorAll('.info-copy');
+        if (!rows.length) return;
+        card.setAttribute('data-copy-rows', '1');
+
+
+        const text = Array.from(rows).map(function(row) {
+            const kids = Array.from(row.children);                 // span, a 등 종류 상관없이 직계 자식
+            const valueEl = kids[kids.length - 1];
+            const labelEl = kids.length > 1 ? kids[0] : null;
+            const value = (valueEl.textContent || '').replace(/\s+/g, ' ').trim()
+                .replace(/\s*\([A-Za-z]?\d+\)\s*$/, '');
+            const label = labelEl ? labelEl.textContent.replace(/\s+/g, ' ').trim() : '';
+            return COPY_WITH_LABEL && label ? label + ' ' + value : value;
+        }).join('\n');
+
+        rows[0].appendChild(createCopyBtn(text, '이름과 휴대폰번호 복사'));
+    });
+};
 // 하단 액션바에 '처음으로' 버튼 삽입 (액션바 없는 단계는 단독 바 생성)
 function initHomeButtons() {
     document.querySelectorAll('.menu-box').forEach(function(box) {
@@ -130,6 +221,36 @@ function setChatOpen(open) {
 // 선택한 문서 목록 (채팅 전송 시 함께 서버로 보낼 수 있음)
 window.selectedDocs = [];
 window.getSelectedDocs = function() { return window.selectedDocs.slice(); };
+
+// 검색 조건 select에 따라 입력창 전환 (.chage-inp)
+window.initSelSearch = function(root) {
+    (root || document).querySelectorAll('.chage-inp:not([data-sel])').forEach(function(wrap) {
+        const sel = wrap.querySelector('select');
+        const items = wrap.querySelectorAll(':scope > .iptWrap');
+        if (!sel || !items.length) return;
+        wrap.setAttribute('data-sel', '1');
+
+        sel.selectedIndex = 0;                       // 첫 로드: 증권번호
+
+        function sync() {
+            const idx = Math.max(sel.selectedIndex, 0);
+            items.forEach(function(item, i) {
+                item.classList.toggle('is-off', i !== idx);   // 선택된 것만 보이게
+                if (i !== idx) {
+                    const ipt = item.querySelector('input.ipt');
+                    if (ipt) ipt.value = '';                  // 다른 조건의 입력값은 비움
+                }
+            });
+        }
+        $(sel).on('change', sync);
+        sync();
+
+        window.addEventListener('load', function() {          // 커스텀 select 표시 갱신
+            sel.selectedIndex = 0;
+            $(sel).trigger('change');
+        });
+    });
+};
 
 // 선택완료 → 채팅 화면으로 이동하고 선택 문서 안내 메시지 표시
 function enterChatWithDocs(docs) {
@@ -257,6 +378,8 @@ window.initChat = function() {
     if (!flow01) return;
 
     window.initAccordion();//아코디언 리스트 조회 후 호출 필요
+    window.initCopyPolicyNo();//복사버튼
+    window.initSelSearch(); //검색 조건
 
     initHomeButtons();
     initCheckingList();//문서체크
@@ -306,7 +429,7 @@ window.initChat = function() {
     // 처음으로 버튼
     if (btnBack) {
         btnBack.onclick = function() {
-            endProductQna();//Q&A종료    1209      
+            endProductQna();//Q&A종료          
             showFlowLoading(() => {
                 renderStep(null, 1);
             }, 300);
@@ -347,6 +470,20 @@ window.initChat = function() {
             }
             return true;
         }
+
+        // 검색 조건(select) + 입력창 검증
+        const $chg = $el.closest('.chage-inp');
+        if ($chg.length) {
+            const idx = Math.max($chg.find('select')[0].selectedIndex, 0);
+            const $ipt = $chg.children('.iptWrap').eq(idx).find('input.ipt');
+            if (!$ipt.val() || !$ipt.val().trim()) {
+                const msgs = ['증권번호를 입력해 주세요.', '계약자명을 입력해 주세요.', '판매인 이름을 입력해 주세요.'];
+                uiInfo.pt.alert('', msgs[idx] || '검색어를 입력해 주세요.', function() { $ipt.focus(); });
+                return false;
+            }
+            return true;
+        }
+
         let isValid = true;
         let targetIpt = null;
 
@@ -399,7 +536,7 @@ window.initChat = function() {
 
             // 1-1. 처음으로 버튼 클릭
             if (btn.classList.contains('btn-home')) {
-                endProductQna();//Q&A종료      1209    
+                endProductQna();//Q&A종료          
                 showFlowLoading(() => {
                     renderStep(null, 1);
                 }, 300);
@@ -414,7 +551,7 @@ window.initChat = function() {
             }
             // 2. 이전 버튼 클릭
             if (btn.classList.contains('btn-prev')) {
-                endProductQna();//Q&A종료   1209
+                endProductQna();//Q&A종료   
                 showFlowLoading(() => {
                     if (currentStep > 1) {
                         renderStep(currentMenuId, currentStep - 1);
@@ -643,7 +780,7 @@ window.initChat = function() {
     window.initPagingFit = observeAll;   // 페이징을 동적으로 그린 뒤에 호출
     */
 
-    // 상품 Q&A 종료 처리: 선택 문서 초기화 + 채팅에 종료 안내 1209
+    // 상품 Q&A 종료 처리: 선택 문서 초기화 + 채팅에 종료 안내
     function endProductQna() {
         if (currentMenuId !== 'REQ-CH-013') return;      // 013 한정
 
